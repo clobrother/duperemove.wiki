@@ -4,16 +4,18 @@ Please keep in mind that this is a work in progress, and I am very early in the 
 
 Sections to add:
 
-- end user docs
+# Duperemove User Documentation
   - manpage
   - usage examples
   - FAQS
 
-- Design docs
+# Duperemove Design
   - Description of duperemoves 3 steps of operation
      - Document cpu / memory / disk usage for each step
 
-- performance
-   - some of my own numbers
-   - how to test duperemove performance
-     - how to test 
+# Testing and Performance
+
+[How to test duperemove performance](https://github.com/markfasheh/duperemove/wiki/Performance-Testing)
+
+Performance numbers
+ - [2014-11-14](https://github.com/markfasheh/duperemove/wiki/Performance-Numbers)
