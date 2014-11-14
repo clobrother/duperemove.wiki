@@ -25,21 +25,8 @@
     siblings	: 8
     core id		: 0
     cpu cores	: 4
-    apicid		: 0
-    initial apicid	: 0
-    fpu		: yes
-    fpu_exception	: yes
-    cpuid level	: 13
-    wp		: yes
-    flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm ida arat epb pln pts dtherm tpr_shadow vnmi flexpriority ept vpid fsgsbase smep erms xsaveopt
-bugs		:
-    bogomips	: 7381.82
-    clflush size	: 64
-    cache_alignment	: 64
-    address sizes	: 46 bits physical, 48 bits virtual
-    power management:
 
-<8 cpus in total, redudant info removed>
+    <8 cpus in total, redudant info removed>
 
 ## Memory (16GB RAM)
 
