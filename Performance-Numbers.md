@@ -6,7 +6,9 @@ I used revision [ca28e1d7ab568e8ce4756f377f9fbeba1fd282aa](https://github.com/ma
 
 There are 1151400 files in the data set. Of those files, duperemove finds 1151142 to be hashable. Average size of the files works out to about 700K but the truth is that it's a very mixed set of general user data (dotfiles, dotfile directories, source code, documents) and media files (ISO images, music, movies, books).
 
-### First a simple run to create a hashfile from the data set
+The first two tests measure performance of the file hash and extent finding steps independent of each other. Finally we do a full combined run with dedupe to get a more realistic test.
+
+### File scan / hash performance
 
     weyoun2:~ # time ./duperemove -hr --hash-threads=16 --write-hashes=/root/slash-home-pre-dedupe.dup /btrfs/ &> slash-home-write-hashes.log
 
@@ -14,14 +16,15 @@ There are 1151400 files in the data set. Of those files, duperemove finds 115114
     user    77m29.084s
     sys     5m20.712s
 
-### Now to find extents from the hashfile
+### Find extents performance
 
     weyoun2:~ # time ./duperemove --read-hashes=/root/slash-home-pre-dedupe.dup &> /dev/null
     real    18m2.627s
     user    18m0.980s
     sys     0m1.576s
 
-### After a reboot, a full run to get final numbers
+### Full run
 
-We reboot to run with no disk cache present. The numbers until now were just breaking down the first two steps for informational purposes. This is representative of what a user would actually experience if they ran duperemove against this data set.
+We reboot to run with no disk cache present. The numbers until now were just breaking down the first two steps for informational purposes. This is representative of what a user would actually experience if they ran duperemove against this data set. I saved the results to a file to check for errors.
 
+    weyoun2:~ # time ./duperemove -dhr --hash-threads=16 /btrfs/ &> full_run.txt
