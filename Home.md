@@ -1,17 +1,30 @@
-Welcome to the duperemove wiki!
+Welcome to the Duperemove wiki!
 
-Please keep in mind that this is a work in progress, and I am very early in the process of filling out these pages.
+Please keep in mind that this wiki a work in progress, and I am very early in the process of filling out these pages.
 
-Sections to add:
+# What is Duperemove
+
+___From the README:___
+
+Duperemove is a simple tool for finding duplicated extents and
+submitting them for deduplication. When given a list of files it will
+hash their contents on a block by block basis and compare those hashes
+to each other, finding and categorizing extents that match each
+other. When given the -d option, duperemove will submit those
+extents for deduplication using the btrfs-extent-same ioctl.
 
 # Duperemove User Documentation
 [Frequently Asked Questions](https://github.com/markfasheh/duperemove/wiki/Frequently-Asked-Questions)
-  - manpage
-  - usage examples
+
+TODO: manpage
+
+TODO: usage examples
 
 # Duperemove Design
-  - Description of duperemoves 3 steps of operation
-     - Document cpu / memory / disk usage for each step
+
+TODO: Description of duperemoves 3 steps of operation
+
+TODO:     - Document cpu / memory / disk usage for each step
 
 # Testing and Performance
 
