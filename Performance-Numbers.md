@@ -2,9 +2,9 @@ With this page I want to provide some example performance numbers so users have 
 
 The following tests were run on a Dell Precision T3610 workstation with a copy of `/home` from my workstation rsynced to a fresh btrfs partition. You can find more information about the hardware and software setup [here](https://github.com/markfasheh/duperemove/wiki/Precision-T3610-Info)
 
-There are 1151400 files in the data set. Of those files, duperemove finds 1151142 to be hashable. Average size of the files works out to about 700K but the truth is that it's a very mixed set of general user data (dotfiles, dotfile directories, source code, documents) and media files (ISO images, music, movies, books).
-
 I used revision [ca28e1d7ab568e8ce4756f377f9fbeba1fd282aa](https://github.com/markfasheh/duperemove/commit/ca28e1d7ab568e8ce4756f377f9fbeba1fd282aa) from duperemove.git, which resolves to [v0.09beta2](https://github.com/markfasheh/duperemove/tree/v0.09.beta2) + a couple of bug fixes.
+
+There are 1151400 files in the data set. Of those files, duperemove finds 1151142 to be hashable. Average size of the files works out to about 700K but the truth is that it's a very mixed set of general user data (dotfiles, dotfile directories, source code, documents) and media files (ISO images, music, movies, books).
 
 ### First a simple run to create a hashfile from the data set
 
