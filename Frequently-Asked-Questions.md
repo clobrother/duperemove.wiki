@@ -3,9 +3,9 @@
 Aside from cpu time, duperemove needs lots of memory to store block hashes. This can be alleviated by using larger block sizes (every step up in block size halves the number of hashes we need to store).
 
 v0.08 of duperemove was been tested on small numbers of VMS or iso
-files (5-10). It can probably scale the number of images higher than that to maybe about 50 or so. The extent search in v0.08 is not well optimized and is severely impacted by the total number of hashes present.
+files (5-10). It can probably scale the number of images higher than that to maybe about 50 or so.
 
-v0.09 of duperemove (in development) is targeted to handle much larger sets of data via a better extent search, and better file scan / checksum stage. On a recent test, it scanned, hashed and deduped a data set of 760 gigs in about 90 minutes.
+v0.09 of duperemove (in development) can handle much larger sets of data via a better extent search, and better file scan / checksum stage. v0.09 is targeted to dedupe a set of millions of files with a total size in the terabyte range within a reasonable amount of time.
 
 A primary development goal is that future versions of duperemove will handle even larger data sets.
 
