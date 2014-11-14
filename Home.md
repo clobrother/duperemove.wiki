@@ -5,9 +5,9 @@ Please keep in mind that this is a work in progress, and I am very early in the 
 Sections to add:
 
 # Duperemove User Documentation
+[Frequently Asked Questions](https://github.com/markfasheh/duperemove/wiki/Frequently-Asked-Questions)
   - manpage
   - usage examples
-  - FAQS
 
 # Duperemove Design
   - Description of duperemoves 3 steps of operation
