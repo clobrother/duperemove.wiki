@@ -55,7 +55,7 @@ bugs		:
     Active(anon):        668 kB
     Inactive(anon):    37112 kB
 
-## Disk (Samsung 840 Series SSD revision BB6Q) ~760 Gigabytes user data (copy of /home from my workstation)
+## Disk (Samsung 840 Series SSD revision BB6Q) ~760 Gigabytes data on a seperate partition
 
     weyoun2:~ # btrfs fi df /btrfs/
     Data, single: total=766.01GiB, used=760.24GiB
