@@ -20,3 +20,8 @@ There are 1151400 files in the data set. Of those files, duperemove finds 115114
     real    18m2.627s
     user    18m0.980s
     sys     0m1.576s
+
+### After a reboot, a full run to get final numbers
+
+We reboot to run with no disk cache present. The numbers until now were just breaking down the first two steps for informational purposes. This is representative of what a user would actually experience if they ran duperemove against this data set.
+
