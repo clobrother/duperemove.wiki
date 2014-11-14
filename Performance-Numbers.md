@@ -16,3 +16,7 @@ There are 1151400 files in the data set. Of those files, duperemove finds 115114
 
 ### Now to find extents from the hashfile
 
+    weyoun2:~ # time ./duperemove --read-hashes=/root/slash-home-pre-dedupe.dup &> /dev/null
+    real    18m2.627s
+    user    18m0.980s
+    sys     0m1.576s
