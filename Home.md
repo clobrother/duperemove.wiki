@@ -32,3 +32,7 @@ TODO:     - Document cpu / memory / disk usage for each step
 
 Performance numbers
  - [2014-11-14](https://github.com/markfasheh/duperemove/wiki/Performance-Numbers)
+
+# Development
+
+[Tasks](https://github.com/markfasheh/duperemove/wiki/Development-Tasks)
