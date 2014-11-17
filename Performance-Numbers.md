@@ -12,13 +12,10 @@ The first two tests measure performance of the file hash and extent finding step
 
 ### File scan / hash performance
 
-___NOTE: for this test I forgot to reboot after copying the data set over so it's faster than it would be from cold-cache state. The full run below was done after a reboot and is anyway more representative of what an end user might actually do.___
-
     weyoun2:~ # time ./duperemove -hr --hash-threads=16 --write-hashes=/root/slash-home-pre-dedupe.dup /btrfs/ &> slash-home-write-hashes.log
-
-    real    25m43.696s
-    user    77m29.084s
-    sys     5m20.712s
+    real    26m54.741s
+    user    79m3.896s
+    sys     5m2.168s
 
 ### Find extents performance
 
