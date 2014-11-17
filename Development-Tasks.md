@@ -21,6 +21,10 @@ Reasonably developed ideas for Duperemove. If you're interested in taking one of
 - csum_whole_file() should do the count of pre-deduped shared bytes for each file while fiemapping for extent
 flags. Then we won't have to do it in the dedupe stage - reducing the total number of calls to fiemap we make.
 
+- Improve memory usage by freeing non-duplicated hashes after the csum step
+  - This is a tiny bit tricky because the extent search assumes file block hashes are logically contiguous - it needs to know that if the next block isn't contiguous that the search can end.
+
+
 # Large Tasks
 
 - Store results of our search to speed up subsequent runs.
