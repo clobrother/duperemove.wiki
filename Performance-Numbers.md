@@ -20,9 +20,9 @@ The first two tests measure performance of the file hash and extent finding step
 ### Find extents performance
 
     weyoun2:~ # time ./duperemove --read-hashes=/root/slash-home-pre-dedupe.dup &> /dev/null
-    real    18m2.627s
-    user    18m0.980s
-    sys     0m1.576s
+    real    18m2.981s
+    user    18m1.232s
+    sys     0m1.676s
 
 ### Full run
 
