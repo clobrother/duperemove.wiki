@@ -14,11 +14,9 @@ other. When given the -d option, duperemove will submit those
 extents for deduplication using the btrfs-extent-same ioctl.
 
 # Duperemove User Documentation
-[Frequently Asked Questions](https://github.com/markfasheh/duperemove/wiki/Frequently-Asked-Questions)
+[Frequently Asked Questions (for git master)](https://github.com/markfasheh/duperemove/blob/master/FAQ.md)
 
-TODO: manpage
-
-TODO: usage examples
+[README and Usage Examples (for git master)](https://github.com/markfasheh/duperemove/blob/master/README.md)
 
 # Duperemove Design
 
