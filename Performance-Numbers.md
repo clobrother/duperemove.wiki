@@ -17,7 +17,7 @@ The first two tests measure performance of the file hash and extent finding step
     user    79m3.896s
     sys     5m2.168s
 
-The large `user` time is partially attributable to the hash function in use here (and that there's 16 threads). I expect to be merging alternative hash algorithms in the near future.
+The large `user` time is partially attributable to the hash function in use here (and that there's 16 threads at work). I expect to be merging alternative hash algorithms in the near future.
 
 ### Find extents performance
 
