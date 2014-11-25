@@ -40,4 +40,4 @@ Here are some numbers for a direct xxhash encoding.
 
 The direct encoding version is so that I can compare our implementation with the reference, and also so that the digest returned from a running checksum would be the same as a one-shot call.
 
-I have to investigate why CPU usage went up. Also, I will redo the original test in case my first set of numbers was off. That said, the extent results turned out correct, so this bodes well for using an 8-byte digest.
+I have to investigate why CPU usage went up. That said, the extent results turned out correct, so this bodes well for using an 8-byte digest.
