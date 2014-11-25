@@ -1,4 +1,4 @@
-Here are some numbers I got running against the same dataset with sha256 (gcrypt), xxhash and murmur3 from [the hashes-update branch](https://github.com/markfasheh/duperemove/tree/hashes-update). Aside from differences in input file ordering due to the threading, the output from each run was identical which was fantastic to see.
+Here are some numbers I got running against the same dataset with sha256 (gcrypt), xxhash and murmur3 from [the hashes-update branch](https://github.com/markfasheh/duperemove/tree/hashes-update). Each run came up with the same total number of unique hashes, which is encouraging to see.
 
 Each run was with 16 threads, writing to a hash file on a different partition. I rebooted between runs. SHA256 is our baseline (and the default in duperemove). Both the xxhash amd murmur3 patches aren't quite in mergeable state yet.
 
@@ -40,4 +40,4 @@ Here are some numbers for a direct xxhash encoding.
 
 The direct encoding version is so that I can compare our implementation with the reference, and also so that the digest returned from a running checksum would be the same as a one-shot call.
 
-I have to investigate why CPU usage went up. That said, the extent results turned out correct, so this bodes well for using an 8-byte digest.
+I have to investigate why CPU usage went up. That said, the extent results look ok - we need more testing though.
