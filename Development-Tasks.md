@@ -2,6 +2,10 @@ Reasonably developed ideas for Duperemove. If you're interested in taking one of
 
 # Small / Medium Tasks
 
+- Import sha256 module from polarssl
+   - it looks like their sha256.c and sha256.h files are pretty nicely self contained
+   - doing this would allow us to drop the dependency on libgcrypt, which in turn makes it easier for us to choose a new default hash.
+
 - Multi-threaded dedupe stage
   - dedupe_extent_list() is a great candidate for putting on a worker
     thread. A quick glance shows only that filerec->fd would be written
