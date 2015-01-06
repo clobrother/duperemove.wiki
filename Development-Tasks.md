@@ -55,3 +55,28 @@ flags. Then we won't have to do it in the dedupe stage - reducing the total numb
     trees and results trees.  b_seen also needs to be read/written
     atomically.
 
+- Largely decrease memory footprint by using a bloom filter (thanks to `darkling` on `#btrfs` for this idea). Currently we store all hashes in memory in an index (hash tree) and search that index to find duplicates. With this algorithm, our working set in memory is all hashes. Instead, we can use a bloom filter to record when a hash has been seen, allowing us to reducing the working set to only those hashes with dupes. From <http://en.wikipedia.org/wiki/Bloom_filter>:
+
+    > A Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set.
+
+  - The general idea is that the bloom filter can tell us (with a certain amount of confidence) whether a hash was seen already. Memory overhead for a bloom filter is tiny, far less than that which we would save by being able to discard non-duped blocks:
+
+    > fewer than 10 bits per element are required for a 1% false positive probability
+
+  - However, we can't get the exact hash values back from the bloom filter, so we would have to do multiple read/csum passes of the data:
+
+  **PASS 1:** Read+csum file blocks, _for each checksum:_
+   - add the csum to the bloom filter
+   - if the csum already exists in the bloom filter, add the block to our index of duplicate blocks
+   - if the csum already exists in the index of duplicated blocks, dedupe it against the block we found there
+
+  **PASS 2:** Read+hash file blocks, _for each hash:_
+   - if the hash exists in the bloom filter and is not in the index, we dedupe it against what is in the index.
+
+    The 2nd pass is basically re-finding that 1st block of any set of dupes which was put in the bloom filter, but never stored in the index. In theory the user could skip that pass if they didn't care about missing blocks with only one duplicate.
+
+    There are two potential drawbacks:
+
+    1. The 2nd file scan is expensive. We can work around this by streaming our hashes to a temporary file during the 1st pass, and streaming them back from the file during our 2nd pass.
+
+    2. We don't get the chance to make extents for dedupe but instead pass individual blocks which might result in less efficient space layout. This can be worked around too though by just pushing the dedupe portion of our algorithm to the 2nd pass and updating the extent search code to handle discontiguous regions (which happens to be a TODO item above).
