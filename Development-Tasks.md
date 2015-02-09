@@ -28,6 +28,11 @@ flags. Then we won't have to do it in the dedupe stage - reducing the total numb
 - Improve memory usage by freeing non-duplicated hashes after the csum step
   - This is a tiny bit tricky because the extent search assumes file block hashes are logically contiguous - it needs to know that if the next block isn't contiguous that the search can end.
 
+- Add a mode (or new binary called `duperemove-fdupes`?) where we take a file list from [fdupes](https://github.com/adrianlopezroche/fdupes) and do whole-file dedupe on said list.
+  - For this we skip most of the file scan and all of the csum stages
+  - It does not interact with most options (i.e., we're not writing hashfiles from this)
+  - Might require small enhancements to the dedupe core but otherwise it can handle this pretty easily.
+  - [Related Discussion](https://github.com/markfasheh/duperemove/issues/43)
 
 # Large Tasks
 
