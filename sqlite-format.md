@@ -17,6 +17,10 @@ So we're designing tables here then. I'm thinking the following tables:
   * subvol path (from btrfs root)
 
 * file info table: basically what we store in struct file_info
+    * ino
+    * subvolid
+    * num_blocks
+    * name
 
 * hashes table: basically what we store in struct block_hash with additional info to get back to a file
   * file id (ino / subvol): Should allow us to do a lookup to the file info table (why do we need this?)
