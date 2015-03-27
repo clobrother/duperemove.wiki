@@ -4,15 +4,15 @@ If a task has been checkmarked, it is at least feature complete and in master br
 
 # Small / Medium Tasks
 
-- [x] Import sha256 module from polarssl
-   - it looks like their sha256.c and sha256.h files are pretty nicely self contained
-   - doing this would allow us to drop the dependency on libgcrypt, which in turn makes it easier for us to choose a new default hash.
+- [ ] Move our file backend to an sqlite db.
+  - This is particularly important because the next version of duperemove will depend more heavily on the file backend and I would like to get the sqlite backend in there before we push that out.
+  - right now our backend is essentially a streaming write of memory state to disk. This works great for unit testing of the various dedupe stages, but as soon as we want to do anything fancy with our data things are going to need major updating. Before that happens, I'd like to move to a backend that can handle a couple of essentials such as caching, random access, and flexibility to grow portions of a dataset.
 
-- [x] Multi-threaded dedupe stage
-  - dedupe_extent_list() is a great candidate for putting on a worker
-    thread. A quick glance shows only that filerec->fd would be written
-    between processes, but this can be easily handled by just letting each
-    thread store the fd locally.
+- [ ] Add a mode (or new binary called `duperemove-fdupes`?) where we take a file list from [fdupes](https://github.com/adrianlopezroche/fdupes) and do whole-file dedupe on said list.
+  - For this we skip most of the file scan and all of the csum stages
+  - It does not interact with most options (i.e., we're not writing hashfiles from this)
+  - Might require small enhancements to the dedupe core but otherwise it can handle this pretty easily.
+  - [Related Discussion](https://github.com/markfasheh/duperemove/issues/43)
 
 - [ ] Test/benchmark the following possible enhancements for csum_whole_file()
   - posix_fadvise with POSIX_FADV_SEQUENTIAL
@@ -27,14 +27,18 @@ If a task has been checkmarked, it is at least feature complete and in master br
 - [ ] csum_whole_file() should do the count of pre-deduped shared bytes for each file while fiemapping for extent
 flags. Then we won't have to do it in the dedupe stage - reducing the total number of calls to fiemap we make.
 
+- [x] Import sha256 module from polarssl
+   - it looks like their sha256.c and sha256.h files are pretty nicely self contained
+   - doing this would allow us to drop the dependency on libgcrypt, which in turn makes it easier for us to choose a new default hash.
+
+- [x] Multi-threaded dedupe stage
+  - dedupe_extent_list() is a great candidate for putting on a worker
+    thread. A quick glance shows only that filerec->fd would be written
+    between processes, but this can be easily handled by just letting each
+    thread store the fd locally.
+
 - [x] **(not needed now that we have the bloom filter code)** Improve memory usage by freeing non-duplicated hashes after the csum step
   - This is a tiny bit tricky because the extent search assumes file block hashes are logically contiguous - it needs to know that if the next block isn't contiguous that the search can end.
-
-- [ ] Add a mode (or new binary called `duperemove-fdupes`?) where we take a file list from [fdupes](https://github.com/adrianlopezroche/fdupes) and do whole-file dedupe on said list.
-  - For this we skip most of the file scan and all of the csum stages
-  - It does not interact with most options (i.e., we're not writing hashfiles from this)
-  - Might require small enhancements to the dedupe core but otherwise it can handle this pretty easily.
-  - [Related Discussion](https://github.com/markfasheh/duperemove/issues/43)
 
 # Large Tasks
 
