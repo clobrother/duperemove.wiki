@@ -1,5 +1,41 @@
 # Duperemove Design
+## 3-steps of operation
+### Checksum phase
+#### Description
+This phase makes duperemove compute hashes for the whole dataset.  
+Duperemove grab a list of regular file. Each of them are read in *blocksize* chunks, and are checksumed.
+#### Options
+This phase is affected by these optional options: "-b size", "-r", "--hash-threads=N", "--lookup-extents=[yes|no]".  
+This phase **require** a list of object.
+#### Phase results
+After this phase, duperemove are able to look at similar data. Data structures which contains hashes and files informations are stored in memory by default, ready for phase #2.  
+This phase can be bypassed to speed up subsequent execution on the same dataset.  
+To do this, see the "--write-hashes=hashfile" switch.
+#### CPU / memory / disk usage
+  * This phase is disk intensive. The whole dataset is read (except for non-regular files and too small files).
+  * This phase consumes moderate CPU power for block hashing. However, reading files shall be the bottleneck.
+  * This phase consumes a lot of memory, depending of *blocksize* and dataset. Expect 4GB of memory per 1TB of data.
 
-TODO: Description of duperemoves 3 steps of operation
+### Find-dupes phase
+#### Description
+This phase uses hash-file maps from #1 to create lists of duplicate extents.  
+From hashes, duperemove extracts a list of files that holds the same data.  
+For all these files, a list of extents are created and compared with others to create a duplicate extents list.
+#### CPU / memory / disk usage
+  * This phase do not consumes disk.
+  * This phase consumes a few more memory to store dupes extents list. This amount is negligible compared to #1.
+  * This phase is CPU intensive. It is, however, not multi-threaded, and thus will not consume more than one core.
 
-TODO:     - Document cpu / memory / disk usage for each step
+### Deduplication phase (btrfs only)
+#### Description
+This last phase actually do the data deduplication.  
+For each dupes extents list found in #2, a structure is prepared and pass to the kernel via ioctl.  
+Extents are looked up to get some statistics there.
+#### Options
+To run this phase, you must set the "-d" switch.  
+See "--read-hashes=hashfile" if you want to bypass #1.
+#### CPU / memory / disk usage
+  * This phase consumes few disks, as the kernel will read duplicates extents to check data sanity bit by bit.
+  * This phase consumes no more memory.
+  * This phase consumes
+52GB, 175k usable files
