@@ -14,7 +14,7 @@ To do this, see the "--write-hashes=hashfile" switch.
 #### CPU / memory / disk usage
   * This phase is disk intensive. The whole dataset is read (except for non-regular files and too small files).
   * This phase consumes moderate CPU power for block hashing. However, reading files shall be the bottleneck.
-  * This phase consumes a lot of memory, depending of *blocksize* and dataset. Expect 4GB of memory per 1TB of data.
+  * This phase consumes a lot of memory, depending of *blocksize* and dataset, linear increase. Expect 4GB of memory per 1TB of data.
 
 ### Find-dupes phase
 #### Description
@@ -37,5 +37,4 @@ See "--read-hashes=hashfile" if you want to bypass #1.
 #### CPU / memory / disk usage
   * This phase consumes few disks, as the kernel will read duplicates extents to check data sanity bit by bit.
   * This phase consumes no more memory.
-  * This phase consumes
-52GB, 175k usable files
+  * This phase consumes a lot of CPU power in kernel space, single threaded like #2.
